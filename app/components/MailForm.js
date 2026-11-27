@@ -1,9 +1,9 @@
 'use client';
 import { useRef, useState } from 'react';
-import { formsEmail } from '../site';
+import { formsKey } from '../site';
 import { WhatsAppButton, waLink } from './WhatsApp';
 
-const ENDPOINT = `https://formsubmit.co/ajax/${formsEmail}`;
+const ENDPOINT = 'https://api.web3forms.com/submit';
 
 // A form that emails its answers to the admin (a table, one row per field, named after each field's `name`)
 // and thanks the visitor in a pop-up.
@@ -31,12 +31,12 @@ export default function MailForm({ subject, button, thanksTitle, thanksText, wha
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          access_key: formsKey,
+          subject: `${subject}: ${who}`,
+          from_name: 'rkdecore.in',
+          replyto: fields.Email,
           ...fields,
           'Sent from': location.href,
-          _subject: `${subject}: ${who}`,
-          _replyto: fields.Email,
-          _template: 'table',
-          _captcha: 'false',
         }),
         signal: AbortSignal.timeout(15000), // give up instead of showing "Sending…" for ever when the mail service is slow or down
       });

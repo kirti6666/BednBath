@@ -5,10 +5,9 @@ export const tagline = 'Hotel linen manufacturer & exporter · India';
 export const contact = { address: null, phone: '+91 99814 99171', email: null };
 // WhatsApp enquiries: wa.me needs the number with its country code and no + or spaces.
 export const whatsapp = '919981499171';
-// Enquiry and feedback forms are emailed here through FormSubmit (formsubmit.co): no server or password needed.
-// The first submission sends an "Activate form" email to this inbox; click it once. FormSubmit then offers a random
-// alias for the address: put the alias here so the real address is not in the page code.
-export const formsEmail = 'cottonmp09@gmail.com';
+// Enquiry and feedback forms are emailed through Web3Forms (web3forms.com): no server or password needed.
+// The access key is made for cottonmp09@gmail.com and is safe to publish: it can only send mail to that inbox.
+export const formsKey = 'WEB3FORMS_ACCESS_KEY';
 
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const link = (label, href = `/${slug(label)}`) => ({ label, href });
