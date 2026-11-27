@@ -29,8 +29,8 @@ export default function MailForm({ subject, button, thanksTitle, thanksText, wha
     try {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
+        headers: { Accept: 'application/json' }, // plain form data, not JSON: no CORS preflight for the mail service to refuse
+        body: new URLSearchParams({
           access_key: formsKey,
           subject: `${subject}: ${who}`,
           from_name: 'rkdecore.in',
