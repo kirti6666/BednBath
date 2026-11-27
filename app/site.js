@@ -7,7 +7,7 @@ export const contact = { address: null, phone: '+91 99814 99171', email: null };
 export const whatsapp = '919981499171';
 // Enquiry and feedback forms are emailed through Web3Forms (web3forms.com): no server or password needed.
 // The access key is made for cottonmp09@gmail.com and is safe to publish: it can only send mail to that inbox.
-export const formsKey = 'WEB3FORMS_ACCESS_KEY';
+export const formsKey = '5ab09255-af4b-46a7-9bf8-6f0c07a19056';
 
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const link = (label, href = `/${slug(label)}`) => ({ label, href });
